@@ -1,0 +1,25 @@
+@model TouristGuide.Models.Attraction
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav class="mb-3">
+    <a asp-controller="Cities" asp-action="Details" asp-route-id="@Model.CityId" class="link-secondary">← @Model.City?.Name</a>
+</nav>
+
+<article class="attraction-details">
+    <img src="@Model.PhotoUrl" alt="@Model.Name" />
+    <div class="attraction-content">
+        <p class="eyebrow">@Model.City?.Name</p>
+        <h1>@Model.Name</h1>
+        <p class="lead">@Model.ShortDescription</p>
+        <p>@Model.History</p>
+        <dl class="detail-list">
+            <dt>Часы работы</dt>
+            <dd>@Model.OpeningHours</dd>
+            <dt>Стоимость посещения</dt>
+            <dd>@Model.TicketPrice</dd>
+        </dl>
+    </div>
+</article>

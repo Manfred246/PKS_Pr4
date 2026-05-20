@@ -1,0 +1,48 @@
+@model TouristGuide.Models.City
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav class="mb-3">
+    <a asp-action="Index" class="link-secondary">← Все города</a>
+</nav>
+
+<section class="city-details">
+    <div>
+        <p class="eyebrow">@Model.Region</p>
+        <h1>@Model.Name</h1>
+        <p class="lead">@Model.History</p>
+        <div class="facts">
+            <div>
+                <span>Население</span>
+                <strong>@Model.Population.ToString("N0") чел.</strong>
+            </div>
+            <div>
+                <span>Достопримечательностей</span>
+                <strong>@Model.Attractions.Count</strong>
+            </div>
+        </div>
+    </div>
+    <div class="city-media">
+        <img class="city-photo" src="@Model.PhotoUrl" alt="@Model.Name" />
+        <img class="coat" src="@Model.CoatOfArmsUrl" alt="Герб города @Model.Name" />
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Достопримечательности</h2>
+    <div class="attraction-list">
+        @foreach (var attraction in Model.Attractions)
+        {
+            <article class="attraction-item">
+                <img src="@attraction.PhotoUrl" alt="@attraction.Name" />
+                <div>
+                    <h3>@attraction.Name</h3>
+                    <p>@attraction.ShortDescription</p>
+                    <a asp-controller="Attractions" asp-action="Details" asp-route-id="@attraction.Id" class="btn btn-outline-primary">Открыть</a>
+                </div>
+            </article>
+        }
+    </div>
+</section>
